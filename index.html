@@ -1,0 +1,446 @@
+<html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Benchmarking Estratégico: LAPISA Animales de Compañía</title> <script src="https://cdn.tailwindcss.com"></script> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"> <style> body { font-family: 'Open Sans', sans-serif; background-color: #F0F4F8; color: #264653; } h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; } .chart-container { position: relative; width: 100%; max-width: 800px; margin: 0 auto; height: 400px; max-height: 500px; } .card-hover:hover { transform: translateY(-5px); transition: transform 0.3s ease; } /* Palette Variables / :root { --color-primary: #2A9D8F; / Teal / --color-secondary: #E76F51; / Burnt Sienna / --color-accent: #E9C46A; / Yellow / --color-dark: #264653; / Dark Blue */ --color-light: #FFFFFF; } .bg-primary { background-color: var(--color-primary); } .text-primary { color: var(--color-primary); } .border-primary { border-color: var(--color-primary); } .bg-secondary { background-color: var(--color-secondary); } .text-secondary { color: var(--color-secondary); } </style> </head> <body class="bg-slate-50">
+
+<!-- Header Section -->
+<header class="bg-[#264653] text-white py-12 px-4 shadow-lg">
+    <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-[#E9C46A]">LAPISA <span class="font-light text-white">| Animales de Compañía</span></h1>
+        <p class="text-xl md:text-2xl font-light text-[#A8DADC] max-w-3xl mx-auto">Análisis de Benchmarking Estratégico & Posicionamiento de Mercado</p>
+        <div class="mt-8 flex justify-center gap-4 flex-wrap">
+            <span class="px-4 py-2 bg-[#2A9D8F] rounded-full text-sm font-bold shadow-md">🆚 Competencia Global y Local</span>
+            <span class="px-4 py-2 bg-[#E76F51] rounded-full text-sm font-bold shadow-md">🚀 Oportunidades de Nicho</span>
+            <span class="px-4 py-2 bg-[#264653] border border-[#E9C46A] rounded-full text-sm font-bold shadow-md">📱 Ecosistema Digital</span>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Grid -->
+<main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+    <!-- Section 1: Introduction -->
+    <section class="bg-white rounded-xl shadow-md p-8 border-l-8 border-[#2A9D8F]">
+        <h2 class="text-3xl font-bold mb-4 text-[#264653]">Panorama Competitivo</h2>
+        <p class="text-gray-600 leading-relaxed mb-6">
+            El mercado de salud animal para mascotas en México es un campo de batalla polarizado. Por un lado, gigantes globales como <strong>Zoetis</strong> y <strong>Boehringer Ingelheim</strong> dominan con tecnología y marcas premium. Por el otro, potencias nacionales como <strong>PiSA</strong> y <strong>Chinoin</strong> controlan la distribución masiva y el canal veterinario tradicional. Lapisa se encuentra en un punto de inflexión estratégico, buscando capitalizar su herencia para penetrar el segmento de animales de compañía frente a competidores establecidos.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-[#F0F4F8] p-6 rounded-lg">
+                <h3 class="font-bold text-lg mb-2 text-[#E76F51]">🚩 Amenaza Global</h3>
+                <p class="text-sm">Enfoque en tecnología, bienestar y dueños de mascotas informados. Líderes: Zoetis, Boehringer Ingelheim, MSD, Elanco.</p>
+            </div>
+            <div class="bg-[#F0F4F8] p-6 rounded-lg">
+                <h3 class="font-bold text-lg mb-2 text-[#2A9D8F]">🛡️ Fortaleza Local</h3>
+                <p class="text-sm">Enfoque en volumen, precio competitivo y relación estrecha con el veterinario. Líderes: PiSA, Chinoin, Aranda, Avimex.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Market Map (Bubble Chart) -->
+    <section>
+        <div class="mb-6">
+            <h2 class="text-3xl font-bold text-[#264653] border-b-4 border-[#E9C46A] inline-block pb-2">Mapa de Posicionamiento Estratégico</h2>
+            <p class="mt-4 text-gray-600">
+                Este gráfico visualiza el panorama competitivo. El <strong>Eje X</strong> representa la percepción de precio (Económico a Premium), el <strong>Eje Y</strong> la amplitud del portafolio, y el <strong>tamaño de la burbuja</strong> la estimación de presencia de mercado/amenaza. Observe cómo los jugadores globales ocupan el cuadrante superior derecho (Premium/Amplio), mientras que los nacionales dominan el volumen en precios competitivos.
+            </p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="chart-container">
+                <canvas id="bubbleChart"></canvas>
+            </div>
+            <div class="mt-4 text-center text-sm text-gray-500 italic">
+                *Datos estimados basados en análisis cualitativo de portafolio y presencia de marca.
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Deep Dive Analysis Cards -->
+    <section>
+        <h2 class="text-3xl font-bold text-[#264653] mb-8">Análisis de Jugadores Clave</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Competitor 1 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-[#264653] p-4 text-white">
+                    <h3 class="font-bold text-xl">PiSA Salud Animal</h3>
+                    <span class="text-xs bg-[#E9C46A] text-[#264653] px-2 py-1 rounded font-bold uppercase">Competidor Local #1</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 text-sm mb-4">El competidor más fuerte a nivel local. Infraestructura masiva y omnipresencia en clínicas.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start"><span class="mr-2">💪</span> <strong>Fortaleza:</strong> +250 productos, distribución total.</li>
+                        <li class="flex items-start"><span class="mr-2">🎯</span> <strong>Foco:</strong> Volumen y cobertura hospitalaria.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Competitor 2 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-[#2A9D8F] p-4 text-white">
+                    <h3 class="font-bold text-xl">Zoetis</h3>
+                    <span class="text-xs bg-white text-[#2A9D8F] px-2 py-1 rounded font-bold uppercase">Líder Mundial</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 text-sm mb-4">El referente en tecnología y bienestar. Comunicación emocional y herramientas digitales.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start"><span class="mr-2">✨</span> <strong>Fortaleza:</strong> I+D, Dermatología, Diagnóstico.</li>
+                        <li class="flex items-start"><span class="mr-2">🎯</span> <strong>Foco:</strong> Innovación (Apoquel, Cytopoint).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Competitor 3 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-[#E76F51] p-4 text-white">
+                    <h3 class="font-bold text-xl">Laboratorios Avimex</h3>
+                    <span class="text-xs bg-white text-[#E76F51] px-2 py-1 rounded font-bold uppercase">Similitud Estratégica</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 text-sm mb-4">Origen avícola similar a Lapisa. Transición agresiva hacia biológicos y terapéuticos de mascotas.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start"><span class="mr-2">🧬</span> <strong>Fortaleza:</strong> Biológicos y vacunas.</li>
+                        <li class="flex items-start"><span class="mr-2">⚠️</span> <strong>Amenaza:</strong> Crecimiento directo en nichos compartidos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional Competitors Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">Boehringer Ingelheim</h4>
+                <p class="text-xs mt-1 text-gray-500">Líder en desparasitación (NexGard, Frontline). Referente crítico a observar.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">Virbac</h4>
+                <p class="text-xs mt-1 text-gray-500">Especialistas franceses. Muy fuertes en dermatología y nichos premium.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">Chinoin</h4>
+                <p class="text-xs mt-1 text-gray-500">Alta calidad percibida ("Farmacéutica"). Fuerza de ventas muy activa.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">Elanco</h4>
+                <p class="text-xs mt-1 text-gray-500">Fortalecido tras comprar Bayer. Dermatología y Terapéuticos.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">Aranda</h4>
+                <p class="text-xs mt-1 text-gray-500">Catálogo completo de antibióticos y analgésicos. Competidor de precio.</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-l-4 border-gray-400">
+                <h4 class="font-bold text-gray-800">MSD (Merck)</h4>
+                <p class="text-xs mt-1 text-gray-500">Líderes en vacunas y soluciones de identificación tecnológica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Attribute Comparison (Radar) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white p-8 rounded-xl shadow-lg">
+        <div>
+            <h2 class="text-3xl font-bold text-[#264653] mb-4">Comparativa de Capacidades</h2>
+            <p class="text-gray-600 mb-6">
+                Evaluando a LAPISA frente a los promedios de la competencia. El gráfico radial destaca la necesidad de fortalecer la percepción de <strong>Innovación</strong> y <strong>Marketing Digital</strong> para competir con los globales, mientras se mantiene la fortaleza en <strong>Distribución</strong> para superar a los nacionales.
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <span class="w-4 h-4 bg-[#2A9D8F] rounded-full mr-3"></span>
+                    <span class="text-sm font-bold text-gray-700">LAPISA (Objetivo)</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="w-4 h-4 bg-[#264653] rounded-full mr-3"></span>
+                    <span class="text-sm font-bold text-gray-700">Promedio Global (Zoetis, BI, MSD)</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="w-4 h-4 bg-[#E76F51] rounded-full mr-3"></span>
+                    <span class="text-sm font-bold text-gray-700">Promedio Nacional (PiSA, Aranda)</span>
+                </div>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="radarChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Section 5: Digital Ecosystem -->
+    <section>
+        <h2 class="text-3xl font-bold text-[#264653] mb-8 text-center">Ecosistema Digital LAPISA</h2>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-10">
+            A diferencia de muchos competidores nacionales, Lapisa ha separado sus canales de comunicación. Esta es una ventaja estratégica para construir una comunidad de "Pet Parents" separada del negocio pecuario industrial.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Asset 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#2A9D8F] flex flex-col items-center text-center">
+                <div class="text-5xl mb-4">🌐</div>
+                <h3 class="font-bold text-lg mb-2">Landing Page</h3>
+                <p class="text-xs text-gray-500 mb-4">Hub central de información y productos para animales de compañía.</p>
+                <a href="[https://lapisa.com/animalesCompania](https://lapisa.com/animalesCompania)" target="_blank" class="mt-auto text-[#2A9D8F] font-bold hover:underline text-sm">Visitar Sitio &rarr;</a>
+            </div>
+
+            <!-- Asset 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#E9C46A] flex flex-col items-center text-center">
+                <div class="text-5xl mb-4">📸</div>
+                <h3 class="font-bold text-lg mb-2">Instagram</h3>
+                <p class="text-xs text-gray-500 mb-4">Comunicación visual y estilo de vida. Clave para competir con Zoetis/Virbac.</p>
+                <a href="[https://www.instagram.com/lapisamascotasmx/](https://www.instagram.com/lapisamascotasmx/)" target="_blank" class="mt-auto text-[#E9C46A] font-bold hover:underline text-sm">Ver Perfil &rarr;</a>
+            </div>
+
+            <!-- Asset 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#264653] flex flex-col items-center text-center">
+                <div class="text-5xl mb-4">👥</div>
+                <h3 class="font-bold text-lg mb-2">Facebook</h3>
+                <p class="text-xs text-gray-500 mb-4">Comunidad y atención al cliente. Canal masivo para el mercado local.</p>
+                <a href="[https://www.facebook.com/lapisamascotas](https://www.facebook.com/lapisamascotas)" target="_blank" class="mt-auto text-[#264653] font-bold hover:underline text-sm">Ver Página &rarr;</a>
+            </div>
+
+            <!-- Asset 4 -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#E76F51] flex flex-col items-center text-center">
+                <div class="text-5xl mb-4">🎵</div>
+                <h3 class="font-bold text-lg mb-2">TikTok</h3>
+                <p class="text-xs text-gray-500 mb-4">Diferenciador clave. Contenido viral y joven que rejuvenece la marca.</p>
+                <a href="[https://www.tiktok.com/@lapisamascotas](https://www.tiktok.com/@lapisamascotas)" target="_blank" class="mt-auto text-[#E76F51] font-bold hover:underline text-sm">Ver TikTok &rarr;</a>
+            </div>
+        </div>
+        
+        <div class="mt-8 bg-[#F0F4F8] p-4 rounded-lg text-center text-sm text-gray-600">
+            <span class="font-bold">Nota:</span> YouTube (@LapisaSA) se mantiene general. Se recomienda crear listas de reproducción exclusivas para mascotas para mejorar el SEO y la experiencia de usuario.
+        </div>
+    </section>
+
+    <!-- Section 6: Portfolio Mix Analysis (Stacked Bar) -->
+    <section class="bg-white p-8 rounded-xl shadow-lg">
+         <div class="mb-6">
+            <h2 class="text-3xl font-bold text-[#264653]">Enfoque de Portafolio Estimado</h2>
+            <p class="mt-4 text-gray-600">
+                Análisis de la composición de oferta. Mientras <strong>Boehringer Ingelheim</strong> domina en Antiparasitarios y <strong>Virbac/Elanco</strong> en Dermatología, los nacionales como <strong>Aranda</strong> saturan el mercado de Antibióticos/Generales. LAPISA debe encontrar el equilibrio entre la oferta terapéutica y la especialización.
+            </p>
+        </div>
+        <div class="chart-container">
+            <canvas id="portfolioChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <footer class="bg-[#264653] text-white p-12 rounded-xl text-center">
+        <h2 class="text-3xl font-bold mb-6 text-[#E9C46A]">Conclusiones Estratégicas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            <div>
+                <h4 class="font-bold text-xl mb-2 text-[#2A9D8F]">1. Diferenciación Digital</h4>
+                <p class="text-sm opacity-80">Lapisa tiene los canales (TikTok/IG) exclusivos. Debe usarlos no solo para catálogo, sino para educación de propietarios, territorio usualmente de Zoetis.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-xl mb-2 text-[#E76F51]">2. El Hueco Terapéutico</h4>
+                <p class="text-sm opacity-80">Evitar la guerra de precios de antibióticos con Aranda/PiSA. Buscar especialidades accesibles (Dermo/Dolor) donde los Globales son caros.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-xl mb-2 text-[#E9C46A]">3. Defensa Local</h4>
+                <p class="text-sm opacity-80">Apalancar la confianza de marca "Hecho en México" con calidad de exportación para competir con la percepción de calidad de Chinoin.</p>
+            </div>
+        </div>
+    </footer>
+
+</main>
+
+<!-- JavaScript Logic -->
+<script>
+    // --- UTILITIES ---
+    // Function to wrap labels > 16 characters
+    function wrapLabel(str) {
+        if (str.length <= 16) return str;
+        const words = str.split(' ');
+        const lines = [];
+        let currentLine = words[0];
+
+        for (let i = 1; i < words.length; i++) {
+            if ((currentLine + " " + words[i]).length < 16) {
+                currentLine += " " + words[i];
+            } else {
+                lines.push(currentLine);
+                currentLine = words[i];
+            }
+        }
+        lines.push(currentLine);
+        return lines;
+    }
+
+    // Standard Tooltip Callback for wrapped labels
+    const standardTooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    // --- CHART GENERATION ---
+
+    // 1. Bubble Chart: Competitive Landscape
+    const ctxBubble = document.getElementById('bubbleChart').getContext('2d');
+    const bubbleData = [
+        { x: 90, y: 95, r: 25, label: 'Zoetis (Global)' }, // High Price, High Portfolio, Huge Share
+        { x: 85, y: 80, r: 20, label: 'Boehringer Ingelheim' },
+        { x: 85, y: 70, r: 18, label: 'MSD (Merck)' },
+        { x: 80, y: 75, r: 15, label: 'Elanco' },
+        { x: 85, y: 60, r: 12, label: 'Virbac' }, // High Price, Niche Portfolio
+        { x: 40, y: 95, r: 22, label: 'PiSA (Local)' }, // Low Price, Huge Portfolio, Huge Share
+        { x: 50, y: 60, r: 10, label: 'Chinoin' },
+        { x: 30, y: 80, r: 15, label: 'Aranda' },
+        { x: 45, y: 50, r: 10, label: 'Avimex' },
+        { x: 55, y: 65, r: 15, label: 'LAPISA (Objetivo)' } // Target position
+    ];
+
+    new Chart(ctxBubble, {
+        type: 'bubble',
+        data: {
+            datasets: [{
+                label: 'Competidores',
+                data: bubbleData,
+                backgroundColor: (ctx) => {
+                    const label = ctx.raw?.label;
+                    if(label && label.includes('LAPISA')) return '#2A9D8F'; // Teal
+                    if(label && label.includes('Global') || ['Zoetis', 'Boehringer', 'MSD', 'Elanco', 'Virbac'].some(v => label?.includes(v))) return '#264653'; // Dark Blue
+                    return '#E76F51'; // Orange (Locals)
+                },
+                borderColor: 'rgba(255,255,255,0.5)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.raw.label}: Portafolio ${ctx.raw.y}%, Precio ${ctx.raw.x}%`
+                    }
+                },
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    title: { display: true, text: 'Percepción de Precio (Económico -> Premium)' },
+                    min: 20, max: 100
+                },
+                y: {
+                    title: { display: true, text: 'Amplitud de Portafolio y Soluciones' },
+                    min: 40, max: 100
+                }
+            }
+        }
+    });
+
+    // 2. Radar Chart: Attribute Comparison
+    const ctxRadar = document.getElementById('radarChart').getContext('2d');
+    // Processing labels for radar
+    const radarLabels = ['Innovación y Tecnología', 'Distribución Nacional', 'Percepción de Marca', 'Portafolio Mascotas', 'Presencia Digital'].map(wrapLabel);
+
+    new Chart(ctxRadar, {
+        type: 'radar',
+        data: {
+            labels: radarLabels,
+            datasets: [
+                {
+                    label: 'LAPISA (Objetivo)',
+                    data: [65, 90, 75, 70, 80],
+                    borderColor: '#2A9D8F',
+                    backgroundColor: 'rgba(42, 157, 143, 0.4)',
+                    borderWidth: 3
+                },
+                {
+                    label: 'Promedio Global',
+                    data: [95, 80, 90, 85, 90],
+                    borderColor: '#264653',
+                    backgroundColor: 'rgba(38, 70, 83, 0.1)',
+                    borderWidth: 2,
+                    borderDash: [5, 5]
+                },
+                {
+                    label: 'Promedio Nacional',
+                    data: [40, 95, 60, 80, 50],
+                    borderColor: '#E76F51',
+                    backgroundColor: 'rgba(231, 111, 81, 0.1)',
+                    borderWidth: 2,
+                    borderDash: [5, 5]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: standardTooltipConfig
+            },
+            scales: {
+                r: {
+                    angleLines: { color: '#ddd' },
+                    grid: { color: '#eee' },
+                    pointLabels: {
+                        font: { size: 11, family: "'Open Sans', sans-serif" },
+                        color: '#264653'
+                    },
+                    min: 0,
+                    max: 100,
+                    ticks: { display: false } // hide numbers on axis for cleaner look
+                }
+            }
+        }
+    });
+
+    // 3. Stacked Bar Chart: Portfolio Mix Estimate
+    const ctxPortfolio = document.getElementById('portfolioChart').getContext('2d');
+    const competitorsForStack = ['PiSA', 'Zoetis', 'Boehringer Ingelheim', 'Virbac', 'Aranda', 'LAPISA'].map(wrapLabel);
+
+    new Chart(ctxPortfolio, {
+        type: 'bar',
+        data: {
+            labels: competitorsForStack,
+            datasets: [
+                {
+                    label: 'Antibióticos/Generales',
+                    data: [40, 10, 10, 15, 60, 35], // High for Pisa/Aranda/Lapisa
+                    backgroundColor: '#E76F51'
+                },
+                {
+                    label: 'Biológicos/Vacunas',
+                    data: [10, 20, 20, 15, 5, 30], // Opportunity for Lapisa (Avimex heritage)
+                    backgroundColor: '#E9C46A'
+                },
+                {
+                    label: 'Dermatología/Esp.',
+                    data: [5, 40, 10, 50, 5, 15], // High for Zoetis/Virbac
+                    backgroundColor: '#264653'
+                },
+                {
+                    label: 'Antiparasitarios',
+                    data: [20, 20, 50, 10, 25, 15], // High for BI
+                    backgroundColor: '#2A9D8F'
+                },
+                {
+                    label: 'Nutrición/Otros',
+                    data: [25, 10, 10, 10, 5, 5],
+                    backgroundColor: '#A8DADC'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { stacked: true },
+                y: { 
+                    stacked: true,
+                    title: { display: true, text: '% Estimado del Portafolio' }
+                }
+            },
+            plugins: {
+                tooltip: standardTooltipConfig
+            }
+        }
+    });
+
+</script>
+</body> </html>
